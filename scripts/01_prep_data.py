@@ -38,8 +38,8 @@ else:
     parser = argparse.ArgumentParser(description='Argument Parser')
     parser.add_argument("-sub", "--sub", help="Subject Number", default=1, type=int)
     parser.add_argument("-bs", "--bs", help="Batch Size", default=30, type=int)
-    parser.add_argument("--regions_start", type=int, help="Start of Parcel IDs range", default=3)
-    parser.add_argument("--regions_end", type=int, help="End of Parcel IDs range", default=5)
+    parser.add_argument("--regions_start", type=int, help="Start of Parcel IDs range", default=0)
+    parser.add_argument("--regions_end", type=int, help="End of Parcel IDs range", default=180)
     parser.add_argument("-sess", "--sessions", help="Number of sessions", default=40, type=int)
     args = parser.parse_args()
 
@@ -92,7 +92,7 @@ def loadmat(filename):
 # %% cell 3: Paths & load experimental design
 # full paths from your project structure:
 stim_order_f = Path(
-    r"/home/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata/experiments/nsd/nsd_expdesign.mat"
+    r"/scratch_shared/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata/experiments/nsd/nsd_expdesign.mat"
 )
 stim_order = loadmat(stim_order_f)
 
@@ -119,12 +119,20 @@ print(f"Found {len(train_im_idx)} training images, {len(test_im_idx)} test image
 
 
 # %% cell 4: define ROI & betas directories, load HCP atlas
+# roi_dir   = Path(
+#     rf"/home/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata/ppdata/subj02/func1pt8mm/roi/"
+# )
+# betas_dir = Path(
+#     rf"/home/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata_betas/ppdata/subj02/func1pt8mm/betas_fithrf_GLMdenoise_RR/"
+# )
+
 roi_dir   = Path(
-    rf"/home/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata/ppdata/subj02/func1pt8mm/roi/"
+    rf"/scratch_shared/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata/ppdata/subj{sub:02d}/func1pt8mm/roi/"
 )
 betas_dir = Path(
-    rf"/home/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata_betas/ppdata/subj02/func1pt8mm/betas_fithrf_GLMdenoise_RR/"
+    rf"/scratch_shared/buschhua/Soroush_Projects/03_HumanConnectomProject/data/nsddata_betas/ppdata/subj{sub:02d}/func1pt8mm/betas_fithrf_GLMdenoise_RR/"
 )
+
 
 mask_nii    = nib.load(str(roi_dir/"HCP_MMP1.nii.gz"))
 mask_data   = mask_nii.get_fdata()
